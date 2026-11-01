@@ -69,12 +69,6 @@ a {
     gap: 1rem;
 }
 
-.grid-3 {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 30px;
-}
-
 .text-center {
     text-align: center;
 }
@@ -230,39 +224,121 @@ a {
     text-align: center;
 }
 
-/* Card Styling */
+/* Ensure the section and container allow wide content */
+#projects,
+.projects-section {
+    width: 100%;
+    padding: 60px 0;
+}
+
+/* Ensure the inner container has enough width */
+.projects-section .container,
+#projects .container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* Responsive project grid */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 32px;
+    align-items: stretch;
+    width: 100%;
+}
+
+/* Card styling */
 .card {
-    background-color: var(--bg-color);
-    border: 1px solid #333;
-    border-radius: var(--border-radius);
+    display: flex;
+    flex-direction: column;
+    background: #151517;
+    border: 1px solid #28282c;
+    border-radius: 14px;
     overflow: hidden;
-    transition: transform var(--transition-speed);
+    width: 100%;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+/* Keep the video independent from the game-card grid. */
+.video-showcase {
+    width: 100%;
+    max-width: 960px;
+    margin: 32px auto 0;
+}
+
+.card--video .card-content {
+    padding: 14px 20px 16px;
+    gap: 6px;
 }
 
 .card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-4px);
+    border-color: #3f3f46;
 }
 
-.card-image-placeholder {
-    height: 200px;
-    background-color: #444;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #777;
+/* Strict 16:9 ratio wrapper */
+.card-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+}
+
+.card-media iframe,
+.card-media video,
+.card-media .card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border: 0;
+}
+
+.card-media iframe {
+    width: 100% !important;
+    height: 100% !important;
 }
 
 .card-content {
-    padding: 20px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
 }
 
 .card-title {
-    margin-bottom: 10px;
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: #ffffff;
 }
 
 .card-text {
-    color: var(--text-secondary);
-    margin-bottom: 15px;
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #a1a1aa;
+}
+
+.card-content .btn {
+    align-self: flex-start;
+    margin-top: auto;
+}
+
+/* Mobile responsive downscale */
+@media (max-width: 480px) {
+    .card-content {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 600px) {
+    .video-showcase {
+        margin-top: 24px;
+    }
 }
 
 /* Form Styling */
@@ -285,15 +361,6 @@ a {
 .form-input:focus {
     outline: none;
     border-color: var(--accent-color);
-}
-
-/* --- Project Card Images --- */
-.card-image {
-    width: 100%;
-    height: 200px;
-    object-fit: cover; 
-    display: block;
-    border-bottom: 1px solid #333;
 }
 
 /* --- Animated Background --- */
